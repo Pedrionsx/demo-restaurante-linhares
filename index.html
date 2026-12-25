@@ -7,6 +7,18 @@
 <meta name="description" content="Casa Brasa — restaurante demonstrativo em Linhares-ES: cardápio digital, pedidos pelo WhatsApp, reservas e painel da cozinha.">
 <link rel="icon" href="data:,">
 <title>Casa Brasa · Linhares — Cardápio, pedidos e reservas</title>
+<meta name="theme-color" content="#1c130d">
+<!-- prévia do link no WhatsApp e nas redes -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Casa Brasa">
+<meta property="og:title" content="Casa Brasa · Linhares — Cardápio, pedidos e reservas">
+<meta property="og:description" content="Casa Brasa — restaurante demonstrativo em Linhares-ES: cardápio digital, pedidos pelo WhatsApp, reservas e painel da cozinha.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ao publicar, troque ENDERECO pelo domínio e tire as três linhas abaixo do comentário:
+<meta property="og:url" content="https://ENDERECO/">
+<meta property="og:image" content="https://ENDERECO/previa.jpg">
+<meta property="og:image:alt" content="Casa Brasa"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -324,9 +336,35 @@ footer a:hover{color:var(--gold)}
 .res-row:last-child{border-bottom:0}
 .res-row small{display:block;opacity:.8}
 .res-row time{font-weight:800;white-space:nowrap}
+/* ---------- contraste, teclado e privacidade ---------- */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid #fff!important;outline-offset:0;box-shadow:0 0 0 5px #1c130d!important}
+[tabindex="-1"]:focus{outline:none}
+.pular{position:absolute;left:12px;top:-80px;z-index:300;background:#fff;color:#10202b;font-weight:800;padding:14px 20px;border-radius:0 0 12px 12px;text-decoration:none}
+.pular:focus{top:0}
+.aceite{display:grid;grid-template-columns:24px 1fr;gap:4px 11px;align-items:start;text-align:left;margin:16px 0;font-size:.88rem;line-height:1.5;grid-column:1/-1}
+.aceite input[type=checkbox]{appearance:auto;-webkit-appearance:auto;width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:#a63f1f}
+.aceite input[aria-invalid=true]{outline:3px solid #b3261e;outline-offset:2px}
+.aceite label{display:block;margin:0;font:inherit;font-weight:600;letter-spacing:0;text-transform:none;color:inherit;cursor:pointer}
+.aceite button,.priv-link{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;text-align:left;justify-self:start}
+.aceite button{grid-column:2}
+.priv-fundo{display:none;position:fixed;inset:0;z-index:200;background:rgba(6,12,18,.72);overflow-y:auto;overscroll-behavior:contain;padding:20px 14px}
+.priv-fundo.aberta{display:block}
+.priv{position:relative;max-width:620px;margin:0 auto;background:#fff;color:#1b2a33;border-radius:18px;padding:28px 26px;font-size:1rem;line-height:1.6;text-align:left}
+.priv h2{font-size:1.6rem;line-height:1.2;margin:0 44px 16px 0;color:#10202b}
+.priv h3{font-size:1rem;font-family:inherit;font-weight:800;letter-spacing:0;text-transform:none;margin:16px 0 2px;color:#10202b}
+.priv p{margin:0;color:#3b4b55;font-size:.95rem;max-width:none}
+.priv .priv-demo{background:#eef2f4;border-radius:12px;padding:12px 14px;margin:0 0 10px;color:#1b2a33}
+.priv-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#eef2f4;color:#10202b;font-size:18px;cursor:pointer}
+.priv-ok{margin-top:22px;border:0;border-radius:12px;background:#10202b;color:#fff;font:inherit;font-weight:800;padding:13px 26px;min-height:48px;cursor:pointer}
+.btn-ember{background:linear-gradient(145deg,#bf4a26,#a03b1b)}
+.kicker{color:#ad4220}.stars{color:#a66a17}
+.btn-wa{background:#12803f}
+.quote-who .avatar{color:#fff}
+::placeholder{color:#6d5e52;opacity:1}
 </style>
 </head>
 <body>
+<a class="pular" href="#inicio">Pular para o conteúdo</a>
 
 <div class="demo-bar">Projeto demonstrativo — <b>personalizável com a marca, o cardápio e o WhatsApp do seu restaurante</b></div>
 
@@ -361,7 +399,7 @@ footer a:hover{color:var(--gold)}
         <a class="btn btn-ghost" href="#reserva">Reservar uma mesa</a>
       </div>
       <div class="hero-meta">
-        <div class="meta-chip"><b><span class="stars">★★★★★</span> 4,9</b><span>1.284 avaliações</span></div>
+        <div class="meta-chip"><b><span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span> 4,9</b><span>1.284 avaliações</span></div>
         <div class="meta-chip"><b>35–50 min</b><span>entrega em Linhares</span></div>
         <div class="meta-chip"><b>Frete grátis</b><span>em pedidos acima de R$ 90</span></div>
       </div>
@@ -451,6 +489,7 @@ footer a:hover{color:var(--gold)}
             <select id="resArea"><option>Salão principal</option><option>Varanda</option><option>Área kids por perto</option><option>Mesa para aniversário</option></select></div>
           <div class="field full"><label for="resObs">Observações (opcional)</label><textarea id="resObs" placeholder="Ex.: cadeira de bebê, bolo de aniversário, acessibilidade…"></textarea></div>
         </div>
+        <div data-aceite="okMesa">Autorizo o uso destes dados para guardar minha mesa e falar comigo sobre a reserva.</div>
         <button class="btn btn-ember" type="submit" style="width:100%;justify-content:center;margin-top:20px">Confirmar reserva</button>
         <div class="success" id="resSuccess" role="status"></div>
       </form>
@@ -538,17 +577,17 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="quotes">
       <article class="quote reveal">
-        <span class="stars">★★★★★</span>
+        <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
         <p>“A moqueca é a melhor que já comi fora de Vitória. Pedi pelo site numa sexta à noite e em 40 minutos estava na minha mesa, ainda borbulhando. Virei cliente de toda semana.”</p>
         <div class="quote-who"><span class="avatar" style="background:var(--ember)">JC</span><div><b>Juliana Costa</b><span>Três Barras · pediu 23 vezes</span></div></div>
       </article>
       <article class="quote reveal">
-        <span class="stars">★★★★★</span>
+        <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
         <p>“Reservei pelo celular para o aniversário da minha mãe, 14 pessoas. Chegamos e a mesa já estava montada, com o bolo guardado na geladeira. Atendimento impecável do início ao fim.”</p>
         <div class="quote-who"><span class="avatar" style="background:var(--sage)">RM</span><div><b>Rafael Mendes</b><span>Centro · reserva de aniversário</span></div></div>
       </article>
       <article class="quote reveal">
-        <span class="stars">★★★★★</span>
+        <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
         <p>“Picanha no ponto exato e aquela farofa de banana que eu não acho em outro lugar. O cardápio digital é rápido: escolhi, paguei no Pix e só esperei o motoboy.”</p>
         <div class="quote-who"><span class="avatar" style="background:#8a6d2f">AP</span><div><b>Aline Prado</b><span>Lagoa do Meio · delivery</span></div></div>
       </article>
@@ -592,6 +631,7 @@ footer a:hover{color:var(--gold)}
     <div class="foot-bottom">
       <span>© Casa Brasa — Linhares/ES</span>
       <span>Projeto demonstrativo: marca, cardápio e preços fictícios, personalizáveis para o seu restaurante.</span>
+      <button type="button" class="priv-link" data-privacidade>Aviso de privacidade</button>
     </div>
   </div>
 </footer>
@@ -644,7 +684,118 @@ footer a:hover{color:var(--gold)}
 
 <div class="toast" id="toast" role="status"></div>
 
+<div class="priv-fundo" id="privacidade"><div class="priv" role="dialog" aria-labelledby="privTitulo">
+<button type="button" class="priv-x" data-fecha-privacidade aria-label="Fechar o aviso de privacidade">✕</button>
+<h2 id="privTitulo">Aviso de privacidade</h2>
+<p class="priv-demo"><b>Nesta demonstração:</b> o que você digita fica só nesta página e some ao recarregar. Os botões do WhatsApp abrem o aplicativo com a mensagem já escrita. As letras da página são carregadas do Google Fonts, que recebe o endereço de internet do seu aparelho.</p>
+<p class="priv-demo"><b>Na versão real:</b> o texto abaixo é um modelo e precisa ser revisado por um advogado antes de publicar.</p>
+<h3>Quem cuida dos seus dados</h3><p>[nome da empresa, CNPJ e contato, a preencher na versão real]</p><h3>Quais dados pedimos</h3><p>Nome, WhatsApp, endereço de entrega, pedido ou reserva e observações. Alergia é dado de saúde: conte só o necessário para a cozinha.</p><h3>Para que usamos</h3><p>Preparar o pedido, fazer a entrega, guardar sua mesa e falar com você.</p><h3>Com quem dividimos</h3><p>Só com a equipe da casa e o entregador. [Listar aqui os fornecedores da versão real, como hospedagem e WhatsApp]</p><h3>Por quanto tempo guardamos</h3><p>[prazo a definir pela empresa]</p><h3>O que você pode pedir</h3><p>Ver, corrigir ou apagar os seus dados e voltar atrás na autorização, pelo contato acima.</p>
+<button type="button" class="priv-ok" data-fecha-privacidade>Entendi</button>
+</div></div>
 <script>
+/* ---------- teclado: janelas ----------
+   Ao abrir, o foco entra na janela e o resto da página fica inalcançável;
+   ao fechar, o foco volta para o botão que abriu. */
+function visivel(e){return !!e&&document.contains(e)&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"}
+function assinatura(e){
+  var pais=[],p;for(p=e.parentElement;p;p=p.parentElement)pais.push(p);
+  var dados=[].filter.call(e.attributes,function(a){return a.name.indexOf("data-")===0}).map(function(a){return [a.name,a.value]});
+  return {el:e,id:e.id,tag:e.tagName,dados:dados,pais:pais};
+}
+/* o mesmo controle depois que a lista foi redesenhada */
+function equivalente(s){
+  if(document.contains(s.el))return s.el;
+  if(s.id)return document.getElementById(s.id);
+  if(!s.dados.length)return null;
+  for(var i=0;i<s.pais.length;i++){
+    if(!document.contains(s.pais[i]))continue;
+    var l=[].filter.call(s.pais[i].getElementsByTagName(s.tag),function(x){return s.dados.every(function(d){return x.getAttribute(d[0])===d[1]})});
+    if(l.length)return l[0];
+  }
+  return null;
+}
+function focar(e){
+  if(!e)return;
+  if(!e.matches("a[href],button,input,select,textarea,summary,[tabindex]"))e.setAttribute("tabindex","-1");
+  e.focus({preventScroll:true});
+}
+function janela(el,classe,nome,opc){
+  opc=opc||{};
+  var origem=null,presos=[],aberta=el.classList.contains(classe),caixa=el.querySelector('[role="dialog"]')||el;
+  caixa.setAttribute("role","dialog");if(nome)caixa.setAttribute("aria-label",nome);
+  if(!opc.solta)caixa.setAttribute("aria-modal","true");
+  el.inert=!aberta;
+  new MutationObserver(function(){
+    var agora=el.classList.contains(classe);if(agora===aberta)return;aberta=agora;
+    if(agora){
+      var a=document.activeElement;origem=a&&a!==document.body?assinatura(a):null;
+      el.inert=false;
+      if(!opc.solta)presos=[].filter.call(document.body.children,function(x){
+        return x!==el&&!x.inert&&!/^(SCRIPT|STYLE)$/.test(x.tagName)&&!/overlay|toast/.test(x.className)});
+      presos.forEach(function(x){x.inert=true});
+      focar([].filter.call(el.querySelectorAll("a[href],button:not([disabled]),input,select,textarea"),visivel)[0]||caixa);
+    }else{
+      var dentro=el.contains(document.activeElement)||document.activeElement===document.body;
+      presos.forEach(function(x){x.inert=false});presos=[];el.inert=true;
+      if(dentro&&origem){var v=equivalente(origem);if(visivel(v)&&!v.disabled)focar(v)}
+    }
+  }).observe(el,{attributes:true,attributeFilter:["class"]});
+}
+/* ---------- teclado: listas e passos ----------
+   Quando o clique redesenha a lista, o foco fica no mesmo controle;
+   quando a tela troca de passo, vai para o título do novo passo. */
+(function(){
+  var passos="",vez=0;
+  function titulo(c){return c&&[].filter.call(c.querySelectorAll("h2,h3,h4,.wiz-q"),visivel)[0]}
+  function titulos(){return passos?[].map.call(document.querySelectorAll(passos),titulo):[]}
+  function texto(t){return t?t.textContent:""}
+  function acompanha(e){
+    var alvo=e.type==="submit"?document.activeElement:e.target.closest&&e.target.closest("a[href],button,input,select,textarea,summary");
+    if(!alvo||alvo===document.body)return;
+    var s=assinatura(alvo),antes=titulos().map(texto),minha=++vez;
+    setTimeout(function(){
+      if(minha!==vez)return;
+      var a=document.activeElement;
+      if(a!==alvo&&a!==document.body&&visivel(a))return;
+      var novo=titulos().filter(function(t,i){return t&&texto(t)!==antes[i]})[0];
+      if(novo){focar(novo);return}
+      if(a===alvo&&visivel(alvo)&&!alvo.disabled)return;
+      var v=equivalente(s);
+      if(visivel(v)&&!v.disabled){focar(v);return}
+      for(var i=0;i<s.pais.length;i++)if(visivel(s.pais[i])&&s.pais[i]!==document.body){var h=titulo(s.pais[i]);if(h){focar(h);return}}
+    },0);
+  }
+  ["click","change","submit"].forEach(function(t){document.addEventListener(t,acompanha,true)});
+})();
+
+/* ---------- privacidade ----------
+   Cada formulário só segue com a caixa marcada, e ela volta desmarcada depois do envio.
+   O texto da janela é um modelo: revise com um advogado antes de publicar. */
+var ACEITES={};
+function aceite(id,texto){
+  return '<div class="aceite"><input type="checkbox" id="'+id+'" data-aceito="'+id+'"'+(ACEITES[id]?" checked":"")+'><label for="'+id+'">'+texto+'</label><button type="button" data-privacidade="'+id+'">Ler o aviso de privacidade</button></div>';
+}
+function aceitou(id,mantem){
+  var c=document.getElementById(id);
+  if(!ACEITES[id]){if(c){c.setAttribute("aria-invalid","true");c.focus()}return false}
+  if(!mantem){ACEITES[id]=false;if(c)c.checked=false}
+  return true;
+}
+var FALTA_ACEITE="Para continuar, marque a caixa do aviso de privacidade";
+[].forEach.call(document.querySelectorAll("[data-aceite]"),function(d){d.outerHTML=aceite(d.getAttribute("data-aceite"),d.textContent)});
+document.addEventListener("change",function(e){var k=e.target.getAttribute("data-aceito");if(k){ACEITES[k]=e.target.checked;e.target.removeAttribute("aria-invalid")}});
+(function(){
+  var j=document.getElementById("privacidade");
+  janela(j,"aberta","");
+  function fecha(){j.classList.remove("aberta")}
+  document.addEventListener("click",function(e){
+    if(e.target.closest("[data-privacidade]")){j.classList.add("aberta");j.scrollTop=0}
+    else if(e.target===j||e.target.closest("[data-fecha-privacidade]"))fecha();
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&j.classList.contains("aberta")){e.stopImmediatePropagation();fecha()}},true);
+})();
+janela(document.getElementById("cartDrawer"),"show","Meu pedido");
+janela(document.getElementById("dishModal"),"show","");
 /* fotos usadas em mais de um lugar ficam guardadas uma vez só */
 var FOTOS={f1:document.querySelector('[data-foto="f1"]').src,
  f2:document.querySelector('[data-foto="f2"]').src};
@@ -844,6 +995,7 @@ function renderCart(){
   Array.prototype.forEach.call(body.querySelectorAll("[data-rm]"),function(b){ b.onclick=function(){ cart.splice(+b.dataset.rm,1); refreshCart(); }; });
   $("modeEntrega").onclick=function(){ deliveryMode="entrega"; renderCart(); };
   $("modeRetirada").onclick=function(){ deliveryMode="retirada"; renderCart(); };
+  body.insertAdjacentHTML("beforeend",aceite("okPedido","Autorizo o uso destes dados para preparar e entregar o pedido."));
   $("custName").oninput=function(){ cliente.nome=this.value; };
   $("paySel").onchange=function(){ cliente.pagamento=this.value; };
   if($("custAddr")) $("custAddr").oninput=function(){ cliente.endereco=this.value; };
@@ -872,6 +1024,7 @@ $("checkoutBtn").onclick=function(){
   var name=cliente.nome.trim(), addr=cliente.endereco.trim(), bairroTxt=BAIRROS[cliente.bairro][0], pay=cliente.pagamento;
   if(name.length<2){ toast("Informe seu nome para enviar o pedido"); $("custName").focus(); return; }
   if(deliveryMode==="entrega" && addr.length<5){ toast("Informe o endereço de entrega"); $("custAddr").focus(); return; }
+  if(!aceitou("okPedido")){ toast(FALTA_ACEITE); return; }
   var sub=cartSubtotal(), fee=deliveryFee(), total=sub+fee;
 
   var lines=["Olá, Casa Brasa! Quero fazer um pedido pelo site 🍽️",""];
@@ -944,6 +1097,7 @@ $("resForm").addEventListener("submit",function(e){
   if(!foneOk($("resTel").value)){ toast("Informe um WhatsApp válido com DDD"); $("resTel").focus(); return; }
   if(horariosReserva(date).indexOf(time)<0){ renderHorarios(); toast("Escolha um horário em que a casa está aberta"); $("resTime").focus(); return; }
   if(lugares(date,time)<people){ renderHorarios(); toast("Não há mais lugares nesse horário. Escolha outro."); return; }
+  if(!aceitou("okMesa")){ toast(FALTA_ACEITE); return; }
   var niceDate=new Date(date+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   var code="CB-"+Math.floor(1000+Math.random()*9000);
   reservas.push({date:date,time:time,people:people,name:name,tel:$("resTel").value.trim(),area:area,obs:$("resObs").value.trim(),code:code});
